@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sharp Cut Barbershop | Cortes modernos, estilo auténtico.</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carga de Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Configuración de la fuente y color base */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0d0d; /* Fondo oscuro elegante */
+            color: #e5e7eb;
+        }
+
+        .old-price-bubble {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #ffdddd;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: line-through;
+            display: inline-block;
+        }
+        /* Color de marca (Rojo/Borgoña elegante) */
+        .text-brand { color: #8B0000; }
+        .bg-brand { background-color: #8B0000; }
+        .border-brand { border-color: #8B0000; }
+        /* Hero section: imagen de fondo para un look profesional */
+        .hero-bg {
+            /* URL ACTUALIZADA: Usando una imagen profesional de barbería */
+            background-image: url('https://images.unsplash.com/photo-1732319622287-a9c37287b43e?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Efecto Parallax */
+        }
+        /* Overlay oscuro para que el texto resalte */
+        .hero-overlay {
+            background-color: rgba(0, 0, 0, 0.75);
+        }
+
+        
+    </style>
+</head>
+<body>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <!-- 🚀 PLUS: BANNER DE TERALUN (Fixed Top) -->
+    <div class="fixed top-0 left-0 right-0 bg-brand text-white text-center text-xs py-1 z-50 shadow-lg">
+        <p class="font-semibold tracking-wider">
+            WEB DEMO CREADA POR TERALUN | AUTOMATIZACIÓN DE RESERVAS INCLUIDA
+        </p>
+    </div>
+
+    <!-- Barra de Navegación Fija -->
+    <header class="sticky top-[26px] md:top-[28px] z-40 bg-gray-900 shadow-xl rounded-b-xl mx-2 md:mx-4 lg:mx-8">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <!-- Logo (Nombre de la Barbería Demo) -->
+            <a href="#hero" class="text-2xl font-black tracking-widest text-white">
+                THE SHARP <span class="text-brand">CUT</span>
+            </a>
+            
+            <!-- Menú de Navegación (Desktop) -->
+            <div class="hidden md:flex space-x-8 text-gray-300 font-medium">
+                <a href="#servicios" class="hover:text-brand transition duration-200">Servicios</a>
+                <a href="#portfolio" class="hover:text-brand transition duration-200">Portfolio</a>
+                <a href="#promociones" class="hover:text-brand transition duration-200">Promos</a>
+                <a href="#horarios" class="hover:text-brand transition duration-200">Horarios</a>
+                <a href="#contacto" class="hover:text-brand transition duration-200">Ubicación</a>
+            </div>
+            
+            <!-- Botón de Reserva Destacado -->
+            <a href="#chatbot-cta" class="hidden md:block bg-brand text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-opacity-90 transition duration-200 shadow-xl shadow-red-700/50">
+                Reservar Cita
+            </a>
+
+            <!-- Menú Hamburguesa (Mobile) -->
+            <button id="menu-button" class="md:hidden text-gray-300">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </nav>
+    </header>
+    
+    <!-- Menú Desplegable para Móviles -->
+    <div id="mobile-menu" class="hidden md:hidden fixed inset-0 z-40 bg-gray-900 p-6 shadow-xl pt-20">
+        <button id="close-menu-button" class="absolute top-4 right-4 text-gray-300">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <nav class="flex flex-col space-y-4 text-lg font-medium">
+            <a href="#servicios" class="block py-2 text-gray-300 hover:text-brand border-b border-gray-800 transition duration-200">Servicios</a>
+            <a href="#portfolio" class="block py-2 text-gray-300 hover:text-brand border-b border-gray-800 transition duration-200">Portfolio</a>
+            <a href="#promociones" class="block py-2 text-gray-300 hover:text-brand border-b border-gray-800 transition duration-200">Promos</a>
+            <a href="#horarios" class="block py-2 text-gray-300 hover:text-brand border-b border-gray-800 transition duration-200">Horarios</a>
+            <a href="#contacto" class="block py-2 text-gray-300 hover:text-brand transition duration-200">Ubicación</a>
+            <a href="#chatbot-cta" class="mt-4 bg-brand text-white px-5 py-3 rounded-xl text-center font-semibold hover:bg-opacity-90 transition duration-200">
+                Reservar Cita Ahora
+            </a>
+        </nav>
+    </div>
+
+    <!-- 🏠 1. HERO PRINCIPAL (PORTADA) -->
+    <section id="hero" class="hero-bg min-h-screen flex items-center justify-center pt-24 pb-12 md:py-0">
+        <div class="hero-overlay w-full h-full absolute"></div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
+            <!-- Título fuerte -->
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight mb-4 tracking-tighter">
+                Cortes modernos, <span class="text-brand">estilo auténtico.</span>
+            </h1>
+            <!-- Subtítulo -->
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                Agenda tu cita ahora con los mejores barberos de la ciudad y redefine tu look.
+            </p>
+            <!-- Botón: "Reservar Cita" -->
+            <a href="#chatbot-cta" class="inline-flex items-center bg-brand text-white px-10 py-4 rounded-full text-xl font-bold hover:bg-opacity-90 transition duration-300 shadow-2xl shadow-red-800/60 transform hover:scale-105">
+                <i data-lucide="calendar-check" class="w-6 h-6 mr-3"></i> Reservar Cita Hoy
+            </a>
+        </div>
+    </section>
+
+    <!-- ✂️ 2. SERVICIOS PRINCIPALES --><section id="servicios" class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold text-white mb-4">Nuestros Servicios</h2>
+            <p class="text-lg text-gray-400 mb-12 max-w-2xl mx-auto">
+                Especialistas en la precisión, la técnica y el estilo que te mereces.
+            </p>
+
+            <!-- Grid de Servicios (Ajustado a 2x2x1) --><div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Servicio 1: Corte Clásico --><div class="bg-gray-800 rounded-xl p-6 text-center shadow-lg transition duration-300 hover:shadow-2xl hover:bg-gray-700/50">
+                    <i data-lucide="scissors" class="w-10 h-10 text-brand mx-auto mb-4"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Corte Clásico</h3>
+                    <p class="text-gray-400 mb-3">Tijera y máquina tradicional. Limpieza y pulcritud garantizada.</p>
+                    <span class="text-2xl font-extrabold text-white">L. 150</span>
+                </div>
+
+                <!-- Servicio 2: Corte Moderno / Fade --><div class="bg-gray-800 rounded-xl p-6 text-center shadow-lg transition duration-300 hover:shadow-2xl hover:bg-gray-700/50">
+                    <i data-lucide="zap" class="w-10 h-10 text-brand mx-auto mb-4"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Corte Moderno / Fade</h3>
+                    <p class="text-gray-400 mb-3">Técnicas de desvanecido (fade) o texturizado avanzado.</p>
+                    <span class="text-2xl font-extrabold text-white">L. 200</span>
+                </div>
+
+                <!-- Servicio 3: Barba & Afeitado --><div class="bg-gray-800 rounded-xl p-6 text-center shadow-lg transition duration-300 hover:shadow-2xl hover:bg-gray-700/50">
+                    <i data-lucide="mustache" class="w-10 h-10 text-brand mx-auto mb-4"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Barba & Afeitado</h3>
+                    <p class="text-gray-400 mb-3">Diseño, perfilado, toalla caliente y productos premium.</p>
+                    <span class="text-2xl font-extrabold text-white">L. 180</span>
+                </div>
+
+                <!-- Servicio 4: Diseño de Cejas --><div class="bg-gray-800 rounded-xl p-6 text-center shadow-lg transition duration-300 hover:shadow-2xl hover:bg-gray-700/50">
+                    <i data-lucide="eye" class="w-10 h-10 text-brand mx-auto mb-4"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Diseño de Cejas</h3>
+                    <p class="text-gray-400 mb-3">Perfilado con navaja para una mirada definida.</p>
+                    <span class="text-2xl font-extrabold text-white">L. 80</span>
+                </div>
+                
+                <!-- Servicio 5: Paquete Completo (Destacado y ahora Full Width) --><div class="bg-brand rounded-xl p-6 text-center shadow-2xl transition duration-300 hover:scale-[1.03] col-span-1 md:col-span-2 flex flex-col justify-center">
+                    <i data-lucide="package-check" class="w-10 h-10 text-white mx-auto mb-4"></i>
+                    <h3 class="text-2xl font-bold text-white mb-2">Paquete de Rey</h3>
+                    <p class="text-white mb-3 font-semibold">Corte Moderno + Barba + Diseño de Cejas. La experiencia completa.</p>
+                    <span class="text-3xl font-extrabold text-white">L. 380</span>
+                </div>
+
+            </div>
+            
+            <p class="text-sm text-gray-500 mt-10">
+                Precios <strong>desde</strong> L. 150 hasta L. 250 (servicios individuales).
+            </p>
+        </div>
+    </section>
+    
+
+    <!-- 💈 3. GALERÍA / PORTFOLIO --><section id="portfolio" class="py-20 bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold text-white mb-4">Nuestro Portfolio</h2>
+            <p class="text-lg text-gray-400 mb-12 max-w-2xl mx-auto">
+                Estilos modernos, calidad impecable. Inspírate para tu próximo corte.
+            </p>
+
+            <!-- Grid de Imágenes --><div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Imagen 1: Corte Moderno / Fade --><img src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Corte Fade Moderno" class="portfolio-image">
+                <!-- Imagen 2: Detalle de Afeitado con Navaja --><img src="https://plus.unsplash.com/premium_photo-1661391423903-8b83639a6099?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Diseño con Navaja" class="portfolio-image">
+                <!-- Imagen 3: Barba Estilizada (Antes/Después si es posible) --><img src="https://media.istockphoto.com/id/1359857470/es/foto/foto-de-cerca-de-la-cara-de-un-hombre-antes-y-despu%C3%A9s-del-afeitado-un-joven-con-barba.jpg?s=612x612&w=0&k=20&c=KcTVZ3W-ETJJeOZq1XpgD2ZxILyvgMfLiFq7jtAw-Oc=" alt="Barba Estilizada" class="portfolio-image">
+                <!-- Imagen 4: Ambiente del Local --><img src="https://images.unsplash.com/photo-1592647420148-bfcc177e2117?q=80&w=839&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Vista del Local" class="portfolio-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- 🔥 4. PROMOCIONES --><section id="promociones" class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold text-white mb-8">Promociones Especiales</h2>
+            
+            <!-- Tarjeta de Promoción --><div class="bg-gradient-to-r from-brand to-red-600 p-8 md:p-12 rounded-2xl shadow-2xl max-w-xl mx-auto transform rotate-1 transition duration-500 hover:rotate-0 hover:scale-105">
+                <div class="flex items-center justify-center mb-4">
+                    <i data-lucide="flame" class="w-10 h-10 text-yellow-300 mr-3 animate-pulse"></i>
+                    <p class="text-3xl font-extrabold text-white">¡PROMO DE LA SEMANA!</p>
+                </div>
+                <p class="text-5xl font-black text-white mb-4 leading-none flex items-center justify-center flex-wrap gap-2">
+                    Corte + Barba por 
+                    <!-- Burbuja de precio tachado --><span class="old-price-bubble">
+                        L. 380
+                    </span>
+                    L. 250
+                </p>
+                <p class="text-white font-medium mb-6">
+                    Ahorra L. 130 al combinar tu corte y diseño de barba. Válido solo de Martes a Jueves.
+                </p>
+                <a href="#chatbot-cta" class="inline-block bg-white text-brand px-8 py-3 rounded-full font-bold text-lg hover:bg-gray-100 transition duration-300 shadow-lg">
+                    ¡Reservar esta Promo!
+                </a>
+            </div>
+
+            <!-- Promoción de Nuevo Cliente --><div class="mt-10 p-4 bg-gray-700 rounded-lg inline-block border-l-4 border-brand">
+                <p class="text-lg text-gray-300 font-medium">
+                    <i data-lucide="tag" class="w-5 h-5 inline-block mr-2 text-brand"></i>
+                    <strong>Nuevo Cliente:</strong> Obtén -10% en tu primera visita (Menciona este código: SHARP10)
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ⭐ 5. RESEÑAS (SOCIAL PROOF) -->
+    <section id="reviews" class="py-20 bg-gray-900 border-t border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold text-white mb-4">Nuestros Clientes Opinan</h2>
+            <p class="text-lg text-gray-400 mb-12 max-w-2xl mx-auto">
+                La prueba está en la satisfacción de quienes confían su estilo en nuestras manos.
+            </p>
+
+            <!-- Grid de Testimonios -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Testimonio 1 -->
+                <div class="bg-gray-800 p-6 rounded-xl shadow-lg border-t-4 border-brand">
+                    <div class="flex justify-center text-yellow-500 mb-3">
+                        <i data-lucide="star" class="w-5 h-5 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-yellow-500"></i>
+                    </div>
+                    <p class="italic text-gray-300 mb-4">
+                        “Excelente atención y cortes impecables. El mejor lugar en La Ceiba para un buen fade. Siempre reservo por WhatsApp, es súper fácil.”
+                    </p>
+                    <p class="font-semibold text-white">– Carlos M. (Cliente Frecuente)</p>
+                </div>
+
+                <!-- Testimonio 2 -->
+                <div class="bg-gray-800 p-6 rounded-xl shadow-lg border-t-4 border-brand">
+                    <div class="flex justify-center text-yellow-500 mb-3">
+                        <i data-lucide="star" class="w-5 h-5 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-yellow-500"></i>
+                    </div>
+                    <p class="italic text-gray-300 mb-4">
+                        “La calidad del afeitado con toalla caliente es inigualable. El sistema de reserva online me ahorra mucho tiempo. 100% recomendado.”
+                    </p>
+                    <p class="font-semibold text-white">– Ricardo F. (Nuevo Look)</p>
+                </div>
+
+                <!-- Testimonio 3 -->
+                <div class="bg-gray-800 p-6 rounded-xl shadow-lg border-t-4 border-brand">
+                    <div class="flex justify-center text-yellow-500 mb-3">
+                        <i data-lucide="star" class="w-5 h-5 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-yellow-500"></i>
+                    </div>
+                    <p class="italic text-gray-300 mb-4">
+                        “El lugar es moderno y el ambiente es excelente. El corte fue justo lo que pedí. Ya agendé mi próxima cita de inmediato.”
+                    </p>
+                    <p class="font-semibold text-white">– Javier S. (Visitante)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ⏰ 6. HORARIOS & 📍 7. UBICACIÓN -->
+    <section id="horarios" class="py-20 bg-gray-800 border-t border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-12 text-center md:text-left">
+            
+            <!-- Horarios -->
+            <div>
+                <h2 class="text-4xl font-bold text-white mb-4 flex items-center justify-center md:justify-start">
+                    <i data-lucide="clock" class="w-8 h-8 text-brand mr-3"></i> Horarios
+                </h2>
+                <p class="text-lg text-gray-400 mb-8">
+                    Estamos listos para atenderte con la comodidad que mereces.
+                </p>
+                <div class="bg-gray-900 p-6 rounded-xl shadow-lg inline-block w-full max-w-xs md:max-w-none">
+                    <table class="w-full text-lg text-left">
+                        <tbody>
+                            <tr class="border-b border-gray-700">
+                                <td class="py-3 font-semibold text-white">Lunes – Viernes:</td>
+                                <td class="py-3 text-brand font-bold">9:00 AM – 7:00 PM</td>
+                            </tr>
+                            <tr class="border-b border-gray-700">
+                                <td class="py-3 font-semibold text-white">Sábado:</td>
+                                <td class="py-3 text-brand font-bold">8:00 AM – 6:00 PM</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 font-semibold text-white">Domingo:</td>
+                                <td class="py-3 text-red-500 font-bold">CERRADO</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Ubicación -->
+            <div>
+                <h2 class="text-4xl font-bold text-white mb-4 flex items-center justify-center md:justify-start">
+                    <i data-lucide="map-pin" class="w-8 h-8 text-brand mr-3"></i> Ubicación
+                </h2>
+                <p class="text-lg text-gray-400 mb-4">
+                    Visítanos en nuestra ubicación premium en La Ceiba, listos para recibirte.
+                </p>
+                
+                <!-- Mapa Integrado (Muelle de La Ceiba) -->
+                <div class="h-64 w-full bg-gray-900 rounded-xl shadow-xl overflow-hidden border-2 border-brand/50">
+                    <!-- Código del iframe de Google Maps -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3744.9142079047917!2d-86.78201728833912!3d15.772596046036127!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f936f4c8035b3e9%3A0x6a0a09e0a6d0c9f1!2sMuelle%20de%20Cabotaje%20La%20Ceiba!5e0!3m2!1ses!2shn!4v1700680000000!5m2!1ses!2shn" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Ubicación en Google Maps: Muelle de La Ceiba">
+                    </iframe>
+                </div>
+                
+                <p class="text-sm text-gray-500 mt-2">
+                    (Ubicación Demo: Muelle de Cabotaje La Ceiba, Honduras)
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🧔‍♂️💬 8. RESERVA INTELIGENTE (CHATBOT O WHATSAPP) -->
+    <section id="chatbot-cta" class="py-20 bg-gray-900 border-t border-gray-700">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center bg-gray-800 p-10 rounded-2xl shadow-2xl border-2 border-brand/50">
+            <h2 class="text-5xl font-extrabold text-white mb-4">¡Reserva tu cita ahora!</h2>
+            <p class="text-xl text-gray-300 mb-8">
+                Evita esperas. Nuestro sistema de reservas te conecta directo con la disponibilidad del barbero.
+            </p>
+
+            <!-- Botón de WhatsApp con mensaje prellenado -->
+            <a href="https://wa.me/50499999999?text=Hola%2C%20quiero%20reservar%20una%20cita.%20Mi%20nombre%20es%20____%20y%20deseo%20____." target="_blank" class="inline-flex items-center bg-green-500 text-white px-10 py-4 rounded-full text-2xl font-bold hover:bg-green-600 transition duration-300 shadow-xl shadow-green-700/60 transform hover:scale-105">
+                <i data-lucide="whatsapp" class="w-7 h-7 mr-3 fill-white"></i> Reservar por WhatsApp
+            </a>
+
+            <p class="text-sm text-gray-500 mt-6">
+                (Automatización de Teralun: Este enlace lleva a un mensaje prellenado para una gestión eficiente de citas.)
+            </p>
+        </div>
+    </section>
+
+    <!-- 📸 9. REDES SOCIALES -->
+    <section id="redes" class="py-12 bg-gray-800 border-t border-gray-700">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-lg text-gray-300 mb-6">
+                Síguenos para ver nuevos cortes, promociones y el día a día de nuestro local.
+            </p>
+            <div class="flex justify-center space-x-8">
+                <a href="#" class="text-gray-400 hover:text-brand transition duration-200">
+                    <i data-lucide="instagram" class="w-10 h-10"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-brand transition duration-200">
+                    <i data-lucide="facebook" class="w-10 h-10"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-brand transition duration-200">
+                    <i data-lucide="clapperboard" class="w-10 h-10"></i> <!-- Icono para TikTok -->
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📱 10. FOOTER PROFESIONAL -->
+    <footer class="bg-gray-900 py-12 border-t border-brand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left grid grid-cols-1 md:grid-cols-4 gap-8">
+            
+            <!-- Columna 1: Logo & Info General -->
+            <div>
+                <p class="text-2xl font-black tracking-widest text-white mb-4">
+                    THE SHARP <span class="text-brand">CUT</span>
+                </p>
+                <p class="text-sm text-gray-400">
+                    La experiencia de barbería que redefine el estilo en La Ceiba, Honduras.
+                </p>
+            </div>
+            
+            <!-- Columna 2: Contacto -->
+            <div>
+                <h4 class="font-bold text-white mb-4">Contacto Rápido</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li class="flex items-center md:justify-start justify-center"><i data-lucide="phone" class="w-4 h-4 mr-2"></i> +504 9999-9999</li>
+                    <li class="flex items-center md:justify-start justify-center"><i data-lucide="whatsapp" class="w-4 h-4 mr-2"></i> Chatea con nosotros</li>
+                    <li class="flex items-center md:justify-start justify-center"><i data-lucide="mail" class="w-4 h-4 mr-2"></i> cita@sharpcut.com</li>
+                </ul>
+            </div>
+            
+            <!-- Columna 3: Servicios -->
+            <div>
+                <h4 class="font-bold text-white mb-4">Accesos</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#servicios" class="hover:text-brand transition duration-200">Lista de Precios</a></li>
+                    <li><a href="#promociones" class="hover:text-brand transition duration-200">Promociones</a></li>
+                    <li><a href="#chatbot-cta" class="hover:text-brand transition duration-200">Reservar Cita</a></li>
+                </ul>
+            </div>
+            
+            <!-- Columna 4: Dirección -->
+            <div>
+                <h4 class="font-bold text-white mb-4">Dirección</h4>
+                <p class="text-sm text-gray-400">
+                    Barrio El Centro, 3ra Calle, Casa #123.<br>
+                    La Ceiba, Atlántida, Honduras.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Copyright -->
+        <div class="mt-12 pt-8 border-t border-gray-700 text-center">
+            <p class="text-xs text-gray-500">&copy; 2025 The Sharp Cut Barbershop. Web demo creada por Teralun.</p>
+        </div>
+    </footer>
+
+
+    <!-- JavaScript para la interacción (Menú Móvil y Smooth Scroll) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuButton = document.getElementById('menu-button');
+            const closeMenuButton = document.getElementById('close-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+
+            // Lógica del Menú Móvil
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            });
+
+            closeMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Cerrar menú al hacer click en un enlace
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                });
+            });
+
+            // Smooth scrolling para los enlaces de ancla (Asegura el offset del menú fijo)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        // Offset para el menú fijo (aproximadamente 20px más la altura del banner fijo)
+                        const offset = 80; 
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.scrollY - offset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
